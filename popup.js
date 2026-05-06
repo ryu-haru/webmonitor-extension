@@ -39,6 +39,9 @@ async function addMonitor() {
     const json = await res.json();
     if (json.id) {
       toast('監視登録しました！', 'success');
+    } else if (json.upgrade) {
+      toast('フリー3URL上限。Proへアップグレードを', 'error');
+      setTimeout(() => chrome.tabs.create({ url: serverUrl + '#pricing' }), 1500);
     } else {
       toast(json.error || 'エラーが発生しました', 'error');
     }
