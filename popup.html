@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { width: 320px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f0f0f; color: #e0e0e0; }
+    header { background: #1a1a2e; padding: 12px 16px; display: flex; align-items: center; gap: 8px; }
+    header h1 { font-size: 14px; font-weight: 700; color: #7c6af7; }
+    .body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .url-display { font-size: 11px; color: #666; background: #111; padding: 6px 10px; border-radius: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    label { font-size: 11px; color: #888; display: block; margin-bottom: 3px; }
+    input, select { width: 100%; background: #111; border: 1px solid #333; color: #e0e0e0; padding: 7px 10px; border-radius: 6px; font-size: 13px; outline: none; }
+    input:focus, select:focus { border-color: #7c6af7; }
+    button { width: 100%; background: #7c6af7; color: white; border: none; padding: 9px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #6a58e5; }
+    button:disabled { background: #333; color: #666; cursor: default; }
+    .section { display: flex; flex-direction: column; gap: 6px; }
+    .divider { border: none; border-top: 1px solid #222; }
+    .setting-row { display: flex; gap: 6px; align-items: flex-end; }
+    .setting-row input { flex: 1; }
+    .setting-row button { width: auto; padding: 7px 12px; font-size: 12px; flex-shrink: 0; }
+    .toast { font-size: 12px; padding: 6px 10px; border-radius: 6px; text-align: center; display: none; }
+    .toast.success { background: #1a3a1a; color: #4caf50; }
+    .toast.error { background: #3a1a1a; color: #e57373; }
+    .footer { padding: 8px 16px; font-size: 10px; color: #444; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔔 Web Change Monitor</h1>
+  </header>
+
+  <div class="body">
+    <div class="url-display" id="currentUrl">読み込み中...</div>
+
+    <div class="section">
+      <div>
+        <label>監視名</label>
+        <input type="text" id="monitorName" placeholder="例: 競合A トップページ">
+      </div>
+      <div>
+        <label>チェック間隔</label>
+        <select id="interval">
+          <option value="30">30分ごと</option>
+          <option value="60" selected>1時間ごと</option>
+          <option value="360">6時間ごと</option>
+          <option value="1440">1日ごと</option>
+        </select>
+      </div>
+      <div>
+        <label>CSSセレクター（任意）</label>
+        <input type="text" id="selector" placeholder=".price, #content">
+      </div>
+      <button id="addBtn" onclick="addMonitor()">このページを監視登録</button>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <div>
+        <label>APIキー設定</label>
+        <div class="setting-row">
+          <input type="text" id="apiKeyInput" placeholder="wcm_xxxx...">
+          <button onclick="saveKey()">保存</button>
+        </div>
+      </div>
+      <div>
+        <label>サーバーURL</label>
+        <div class="setting-row">
+          <input type="text" id="serverUrl" placeholder="https://web-change-monitor-one.vercel.app">
+          <button onclick="saveServer()">保存</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <div class="footer">
+    <a id="dashboardLink" href="https://web-change-monitor-one.vercel.app" target="_blank" style="color:#7c6af7;text-decoration:none;">ダッシュボードを開く →</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
